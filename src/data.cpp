@@ -238,7 +238,8 @@ void data::write_scad ()
 		;
 	write_list_triangle (stl.vertices);
 	*output <<
-		"f=[for (i=[0:3:len(p)-1]) [i,i+1,i+2]];\n"
+	//	"f=[for (i=[0:3:len(p)-1]) [i,i+1,i+2]];\n"
+		"f=[for (i=[0:3:len(p)-1]) [i+2,i+1,i]];\n"
 		"polyhedron(points=p,faces=f);\n"
 		"}\n"
 		;
@@ -280,7 +281,8 @@ void data::write_scad_compressed ()
 	faces.reserve (ceil(float(size)/3));
 	for (size_t i=0; i<size; i=i+3)
 	{
-		faces.push_back( {index_list[i].n, index_list[i+1].n, index_list[i+2].n} );
+	//	faces.push_back( {index_list[i  ].n, index_list[i+1].n, index_list[i+2].n} );
+		faces.push_back( {index_list[i+2].n, index_list[i+1].n, index_list[i  ].n} );
 	}
 	index_list.clear(); index_list.shrink_to_fit();
 	

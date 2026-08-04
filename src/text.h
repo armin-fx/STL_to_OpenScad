@@ -6,7 +6,8 @@
 #include <cstdlib>
 
 const char* program_name    = "stl_to_openscad";
-const char* program_version = "1.0.1";
+const char* program_version = "1.0.2";
+const char* program_date    = "2026-08-04";
 
 class text_list
 {

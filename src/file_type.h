@@ -9,4 +9,10 @@ enum file_type
 	openscad,
 };
 
+enum handrule_type
+{
+	left,
+	right,
+};
+
 #endif // _file_type_h_
